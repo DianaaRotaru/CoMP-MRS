@@ -5,7 +5,13 @@ stats/ProcSpectralQuality/.R*
 stats/ProcSpectralQuality/cheatsheets
 stats/ProcSpectralQuality/lme_example
 stats/ProcSpectralQuality/scripts/.R*
+
+#ignore all .mat files
 *.mat
+
+#but make an exception to for the metabolite spin system definitions:
+!code/dependencies/FID-A-master/simulationTools/metabolites/*.mat
+
 *.png
 *.fig
 *.csv
