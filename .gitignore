@@ -8,10 +8,9 @@ stats/ProcSpectralQuality/scripts/.R*
 
 #ignore all .mat files
 *.mat
-
-#but make an exception to for the metabolite spin system definitions:
+#Track FID-A metabolite files
+!code/dependencies/FID-A-master/simulationTools/metabolites/
 !code/dependencies/FID-A-master/simulationTools/metabolites/*.mat
-
 *.png
 *.fig
 *.csv

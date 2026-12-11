@@ -77,7 +77,7 @@ simPars
 for n=1:length(metabs)
     disp(['Simulating ' metabs{n} '!']);
     eval(['load ' metabs{n}]);
-    if strcmp(simPars.seq,'PRESS')
+    if strcmp(simPars.seq,'PRESS') || strcmp(simPars.seq,'sSPECIAL')
         eval([metabs{n} '= compMRS_simPRESS(sys' metabs{n} ',simPars);']);
     elseif strcmp(simPars.seq,'STEAM')
         eval([metabs{n} '= compMRS_simSTEAM(sys' metabs{n} ',simPars);']);
@@ -93,7 +93,7 @@ simPars.lineshape = 'G'; %Gaussian lineshape for the MM simulations;
 for n=1:length(sysMM)
     disp(['Simulating ' sysMM{n}.name '!']);
     simPars.lw=sysMM{n}.lw * simPars.Bfield / 7; %MM linewidths will scale with field strength
-    if strcmp(simPars.seq,'PRESS')
+    if strcmp(simPars.seq,'PRESS') || strcmp(simPars.seq,'sSPECIAL')
         eval([sysMM{n}.name '= compMRS_simPRESS(sysMM{n}.sys,simPars);']);
     elseif strcmp(simPars.seq,'STEAM')
         eval([sysMM{n}.name '= compMRS_simSTEAM(sysMM{n}.sys,simPars);']);
