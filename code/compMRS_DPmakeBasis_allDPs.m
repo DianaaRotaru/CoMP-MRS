@@ -28,7 +28,7 @@ clear
     outbasis         = cell(1,length(res));
     for ii=1:length(res)
         try
-        [outbasis{ii}]=compMRS_makeBasis(res(ii).name);
+        [outbasis{ii}]=compMRS_DPmakeBasis(res(ii).name);
         catch 
             disp([res(ii).name ' error'])
         end
