@@ -20,13 +20,19 @@
 %
 % INPUTS:
 % DPid       = the Data Packet ID number (e.g. 'DP01', 'DP02', etc.);
+% write      = Boolean flag to write to .basis format (Optional.  Default=true)
 %
 % OUTPITS:
 % basis      = a cell array whose fields are FID-A data struct
 %             variables specifying the basis spectra for each individual
 %             metabolite.
 
-function basis = compMRS_makeBasis(DPid)
+function basis = compMRS_DPmakeBasis(DPid,write)
+
+%Assume default value for missing input param:
+if nargin<2
+    write=true;
+end
 
 close all
 
@@ -42,7 +48,7 @@ svspath = dir([DPid filesep subjs(1).name filesep sess(1).name filesep 'mrs' fil
 
 %Make a list of metabolites to include in basis set:
 metabs = {'Ala','Asp','Cr','GABA','Glc','Gln','Glu','GPC','GSH','Ins','Lac','NAA','NAAG','PCh','PCr','PE','Ser','Tau','Ref0ppm'};
-%metabs = {'NAA'};  %Shorter list of metabolites for testing.  Uncomment line above for full list.
+
 
 %Make an inline function definition to make the MM spin systems:
 makeMM = @(n,shift,scale) struct('J',0,'shifts',shift,'name',['MM' num2str(n)],'scaleFactor',scale);
@@ -125,5 +131,10 @@ op_plotspec(basis,0.2,5,'Frequency (ppm)', '',DPid)
 legend([metabs, MMs], 'Location', 'northeast', 'FontSize', 10)
 saveas(gcf, [DPid filesep 'basis-set' filesep 'basisset-' DPid '.jpg'])
 
+% Now write the basis set to an LCModel-formatted .basis file.  Using Georg 
+% Oeltzschner's compMRS_writeBasis.m:
+if write
+    [~] = compMRS_writeBasis([DPid '/basis-set'],[DPid '/basis-set/' DPid '_set.basis'],check.vendor{1},simPars.seq);
+end
 
     
